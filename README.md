@@ -6,7 +6,7 @@ Chép từ bot Transtore (repo `bot_crisp`, commit `81304fb`): code giống hệ
 
 | Worker | Dùng để | Admin | Dữ liệu (KV) |
 |---|---|---|---|
-| `glc-bot-crisp` | Bot thật, deploy từ repo này | https://glc-bot-crisp.autumn-frog-c625.workers.dev/admin | `glc-bot-kb` |
+| `glc-bot-crisp` | Bot thật, deploy từ repo này | https://glc-bot-crisp.glc-bot-prod.workers.dev/admin | `glc-bot-kb` |
 
 Việc còn lại sau lần deploy đầu: đặt 4 khoá Secret và gắn webhook của plugin Crisp "Gelacy Bot" (các bước giống mục [Dùng bot cho app khác](#dùng-bot-cho-app-khác)).
 
@@ -141,7 +141,7 @@ npx wrangler secret put CRISP_KEY
 npx wrangler secret put CRISP_HOOK_SECRET
 ```
 
-Rồi vào admin → Settings → AI chọn nhà cung cấp AI (Claude hoặc OpenAI), nhập khoá của bên đó và chọn model, và đổi webhook production trong Crisp Marketplace sang `https://glc-bot-crisp.autumn-frog-c625.workers.dev/crisp/hooks`. Bot mode đang là Off: bật lại ở admin khi mọi thứ sẵn sàng.
+Rồi vào admin → Settings → AI chọn nhà cung cấp AI (Claude hoặc OpenAI), nhập khoá của bên đó và chọn model, và đổi webhook production trong Crisp Marketplace sang `https://glc-bot-crisp.glc-bot-prod.workers.dev/crisp/hooks`. Bot mode đang là Off: bật lại ở admin khi mọi thứ sẵn sàng.
 
 ## Xem log bot đang chạy
 
