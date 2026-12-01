@@ -6,7 +6,7 @@ Chép từ bot Transtore (repo `bot_crisp`, commit `81304fb`): code giống hệ
 
 | Worker | Dùng để | Admin | Dữ liệu (KV) |
 |---|---|---|---|
-| `glc-bot-crisp` | Bot thật, deploy từ repo này | `https://glc-bot-crisp.<subdomain>.workers.dev/admin` | `glc-bot-kb` |
+| `glc-bot-crisp` | Bot thật, deploy từ repo này | https://glc-bot-crisp.autumn-frog-c625.workers.dev/admin | `glc-bot-kb` |
 
 Việc còn lại sau lần deploy đầu: đặt 4 khoá Secret và gắn webhook của plugin Crisp "Gelacy Bot" (các bước giống mục [Dùng bot cho app khác](#dùng-bot-cho-app-khác)).
 
@@ -113,7 +113,11 @@ Lưu ý:
 
 ### Tự deploy khi push lên GitHub
 
-Chưa nối. Repo này chưa có remote GitHub; muốn tự deploy thì tạo repo riêng cho GLC rồi nối với worker `glc-bot-crisp` ở dashboard Cloudflare → Workers & Pages → worker → Settings → Builds. Đừng push vào `nghianh98/bot_crisp`: repo đó tự deploy lên bot Transtore.
+Repo GitHub `nghianh98/glc-bot-crisp` được nối với worker `glc-bot-crisp` (dashboard Cloudflare → Workers & Pages → `glc-bot-crisp` → Settings → Builds). Mỗi lần push lên nhánh `main`, Cloudflare tự cài thư viện, build giao diện rồi chạy `npx wrangler deploy`: **bot thật đổi ngay**.
+
+- Xem từng lần build chạy được hay lỗi: tab Deployments của worker. Build lỗi thì bot giữ nguyên bản đang chạy.
+- Tạm dừng tự deploy: bật **Disable builds** trong Settings → Builds.
+- Khoá bí mật không nằm trong repo. Chúng ở Settings → Variables and Secrets của worker, build không đụng tới.
 
 ## Khoá cho bot thật
 
@@ -137,7 +141,7 @@ npx wrangler secret put CRISP_KEY
 npx wrangler secret put CRISP_HOOK_SECRET
 ```
 
-Rồi vào admin → Settings → AI chọn nhà cung cấp AI (Claude hoặc OpenAI), nhập khoá của bên đó và chọn model, và đổi webhook production trong Crisp Marketplace sang `https://glc-bot-crisp.<subdomain>.workers.dev/crisp/hooks`. Bot mode đang là Off: bật lại ở admin khi mọi thứ sẵn sàng.
+Rồi vào admin → Settings → AI chọn nhà cung cấp AI (Claude hoặc OpenAI), nhập khoá của bên đó và chọn model, và đổi webhook production trong Crisp Marketplace sang `https://glc-bot-crisp.autumn-frog-c625.workers.dev/crisp/hooks`. Bot mode đang là Off: bật lại ở admin khi mọi thứ sẵn sàng.
 
 ## Xem log bot đang chạy
 
