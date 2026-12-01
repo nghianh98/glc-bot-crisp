@@ -59,7 +59,7 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation"] }, { "tag": "v2", "new_sqlite_classes": ["Store"] }],
   "kv_namespaces": [
     {
-      "id": "DÁN_ID_KV_CỦA_GLC_VÀO_ĐÂY", // lấy từ lệnh: npx wrangler kv namespace create glc-bot-kb
+      "id": "f625edd5f9744d37925d172d27438970", // KV "glc-bot-kb" trên tài khoản Cloudflare của Gelacy
       "binding": "KB"
     }
   ]

@@ -8,7 +8,7 @@ Chép từ bot Transtore (repo `bot_crisp`, commit `81304fb`): code giống hệ
 |---|---|---|---|
 | `glc-bot-crisp` | Bot thật, deploy từ repo này | `https://glc-bot-crisp.<subdomain>.workers.dev/admin` | `glc-bot-kb` |
 
-Chưa deploy lần nào. Việc còn lại trước lần deploy đầu: tạo KV `glc-bot-kb` và dán `id` vào [wrangler.jsonc](wrangler.jsonc), đặt 4 khoá Secret, tạo plugin Crisp cho GLC (các bước giống mục [Dùng bot cho app khác](#dùng-bot-cho-app-khác)).
+Việc còn lại sau lần deploy đầu: đặt 4 khoá Secret và gắn webhook của plugin Crisp "Gelacy Bot" (các bước giống mục [Dùng bot cho app khác](#dùng-bot-cho-app-khác)).
 
 Muốn thử code trước khi đưa lên: chạy ở máy (`npm run dev`) và dùng khung Test the bot.
 
